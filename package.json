@@ -1,0 +1,12 @@
+{
+  "name": "rivo-signaling-server",
+  "version": "1.0.0",
+  "description": "Rivo Remote Desktop WebSocket Signaling & Relay Server",
+  "main": "signaling_server.js",
+  "scripts": {
+    "start": "node signaling_server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

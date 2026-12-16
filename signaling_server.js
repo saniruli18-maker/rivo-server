@@ -35,7 +35,7 @@ wss.on("connection", (ws) => {
     if (isBinary && Buffer.isBuffer(raw) && raw.length > 22 && raw[0] === 0x52) {
       const sid = raw.subarray(6, 22).toString("ascii").replace(/\0/g, "");
       const sess = sid ? sessions.get(sid) : null;
-      if (sess && sess.viewerWs && sess.viewerWs.readyState === 1 && sess.viewerWs.bufferedAmount < 262144) {
+      if (sess && sess.viewerWs && sess.viewerWs.readyState === 1) {
         sess.viewerWs.send(raw, { binary: true });
       }
       return;
